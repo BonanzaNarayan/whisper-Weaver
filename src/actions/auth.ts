@@ -1,3 +1,4 @@
+
 'use server';
 
 import {
@@ -7,10 +8,9 @@ import {
   signInWithEmailAndPassword,
   signOut,
 } from 'firebase/auth';
-import { auth, db } from '@/lib/firebase';
+import { auth, db } from '@/firebase';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { z } from 'zod';
-import { getAdminAuth } from '@/lib/firebase-admin';
 import { cookies } from 'next/headers';
 
 const signUpSchema = z.object({
@@ -66,16 +66,6 @@ export async function signUpWithEmail(values: z.infer<typeof signUpSchema>) {
   const { email, password, username } = validated.data;
   
   try {
-     // Check if username is unique using Admin SDK
-     const adminAuth = getAdminAuth();
-     try {
-       await adminAuth.getUserByEmail(`${username}@placeholder.user`);
-     } catch (error: any) {
-       if (error.code !== 'auth/user-not-found') {
-         return { error: 'Username is already taken.' };
-       }
-     }
-
     const userCredential = await createUserWithEmailAndPassword(auth, email, password);
     const user = userCredential.user;
     await createUserDocument(user, username);

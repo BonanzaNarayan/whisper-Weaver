@@ -1,5 +1,6 @@
+
 import { getDocs, collection, query, where, limit } from 'firebase/firestore';
-import { db } from '@/lib/firebase';
+import { db } from '@/firebase';
 import { notFound } from 'next/navigation';
 import WhisperForm from '@/components/whisper-form';
 import BackgroundParticles from '@/components/background-particles';
